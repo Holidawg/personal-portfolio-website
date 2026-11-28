@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Home | Emilie Holiday</title>
+    <link rel="stylesheet" href="../styles.css">
+    
+    <body>
+        <div class="wrap">
+            <header>
+                <nav aria-label="Main navigation">
+                    <a aria-current="page" href="pages/index.html">Home</a>
+                    <a href="pages/projects.html">Projects</a>
+                    <a href="pages/about.html">About</a>
+                    <a class="resume" href="resume.pdf">Résumé</a>
+                </nav>
+            </header>
+            
+            <main class="home">
+                <section class="hero">
+                    <div>
+                        <h1>{ Emilie Holiday }</h1>
+                        <p>I’m a Northwestern CS student who likes building things people will actually use.</p>
+                        <div class="actions">
+                            <a class="primary" href="projects.html">View Projects</a>
+                            <a href="about.html">About me!</a>
+                        </div>
+                    </div>
+                    <canvas class="ascii-field" aria-hidden="true"></canvas>
+                </section>
+                
+                <section>
+                    <div class="row">
+                        <h2>Selected projects</h2>
+                        <a href="projects.html">All projects</a></div>
+                        <div class="grid">
+
+                            <article class="card" id="p0">
+                                <a class="cardlink" href="projects.html#p0" aria-label="Explore Order Book Replay">
+                                    <img class="cover" alt="" src="../images/0.webp">
+                                </a>
+                                <div class="meta">Concept / Quant · Data structures</div>
+                                <h3>
+                                    <a href="projects.html#p0">Order Book Replay</a>
+                                </h3>
+                                <p>Replay a stream of trades to see how liquidity changes at each price.</p>
+                            </article>
+                            
+                            <article class="card" id="p1">
+                                <a class="cardlink" href="projects.html#p1" aria-label="Explore Office Hours Queue">
+                                <img class="cover" alt="" src="../images/1.webp">
+                            </a>
+                                <div class="meta">Concept / Product · Backend</div>
+                                <h3>
+                                    <a href="projects.html#p1">Office Hours Queue</a>
+                                </h3>
+                                <p>Help students find their place in a busy office-hours queue.</p>
+                            </article>
+                            <article class="card" id="p2">
+                                <a class="cardlink" href="projects.html#p2" aria-label="Explore Filing Diff">
+                                    <img class="cover" alt="" src="../images/2.webp"></a>
+                                    <div class="meta">Concept / Finance · Text processing</div>
+                                    <h3>
+                                        <a href="projects.html#p2">Filing Diff</a>
+                                    </h3>
+                                    <p>Compare annual filings and surface changes in a company’s risk disclosures.</p>
+                                </article>
+                            </div>
+                        </section>
+                    </main>
+                    
+                    <footer>
+                        <span>Emilie Holiday</span>
+                        <div>
+                            <a href="mailto:emilieholiday@gmail.com">Email</a>
+                            <a href="https://github.com/Holidawg">GitHub</a>
+                            <span class="muted" title="Profile link pending">LeetCode</span>
+                            <a href="https://www.linkedin.com/in/emilie-holiday">LinkedIn</a>
+                        </div>
+                    </footer>
+
+                </div>
+
+                <script src="../scripts/ascii-field.js" defer></script>
+
+
+            </body>
+            </html>

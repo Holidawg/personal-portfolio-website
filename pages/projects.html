@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Projects | Emilie Holiday</title>
+    <link rel="stylesheet" href="../styles.css">
+    <body>
+        <div class="wrap">
+            <!-- Main navigation. Edit link labels and destinations here. -->
+            <header>
+                <nav aria-label="Main navigation">
+                    <a href="index.html">Home</a>
+                    <a aria-current="page" href="projects.html">Projects</a>
+                    <a href="about.html">About</a>
+                    <a class="resume" href="resume.pdf">Résumé</a>
+                </nav>
+            </header>
+            <main>
+                <!-- Page heading. Edit the h1 text here. The H1 size is documented in styles.css. -->
+                <div class="intro">
+                    <h1>Project index</h1>
+                    <p>Three fictional project studies exploring markets, software, and the people using it.</p>
+                </div>
+
+                <!--
+                    Project cards. For each card, edit src for the cover image, meta for the
+                    category, h3 for the title, and p for the short description.
+                -->
+                <div class="grid">
+                    <!-- Each card ID matches the part after # in its Home page link. -->
+                    <article class="card" id="p0">
+                        <img class="cover" alt="" src="0.webp">
+                        <div class="meta">Concept / Quant · Data structures</div>
+                        <h3><a href="projects.html#p0">Order Book Replay</a></h3>
+                        <p>Replay a stream of trades to see how liquidity changes at each price.</p>
+                        <!--
+                            Expandable case study. summary is the toggle label. Each dt is a label and the
+                            dd below it is its text.
+                        -->
+                        <details>
+                            <summary>Explore concept</summary>
+                            <dl>
+                                <dt>Problem</dt>
+                                <dd>A closing price hides the orders that moved the market.</dd>
+                                <dt>Proposed contribution</dt>
+                                <dd>Design an event reader and a view of the best bid and ask.</dd>
+                                <dt>Approach & tradeoff</dt>
+                                <dd>Keep orders in arrival order at each price. Save periodic snapshots so scrubbing does less replay work, at the cost of memory.</dd>
+                                <dt>Takeaway</dt>
+                                <dd>Two trades with the same timestamp can produce different states if their sequence changes.</dd>
+                            </dl>
+                        </details>
+                    </article>
+
+                    <article class="card" id="p1">
+                        <img class="cover" alt="" src="1.webp">
+                        <div class="meta">Concept / Product · Backend</div>
+                        <h3><a href="projects.html#p1">Office Hours Queue</a></h3>
+                        <p>Help students find their place in a busy office-hours queue.</p>
+                        <details>
+                            <summary>Explore concept</summary>
+                            <dl>
+                                <dt>Problem</dt>
+                                <dd>Students keep asking how long they will wait, interrupting the TA helping someone else.</dd>
+                                <dt>Proposed contribution</dt>
+                                <dd>Map the student and TA flows and design the queue API.</dd>
+                                <dt>Approach & tradeoff</dt>
+                                <dd>Show position and the time of the last update. A minute-by-minute forecast would imply more certainty than variable help sessions allow.</dd>
+                                <dt>Takeaway</dt>
+                                <dd>A retry after a slow connection should return the existing spot instead of creating another entry.</dd>
+                            </dl>
+                        </details>
+                    </article>
+
+                    <article class="card" id="p2">
+                        <img class="cover" alt="" src="2.webp">
+                        <div class="meta">Concept / Finance · Text processing</div>
+                        <h3><a href="projects.html#p2">Filing Diff</a></h3>
+                        <p>Compare annual filings and surface changes in a company’s risk disclosures.</p>
+                        <details>
+                            <summary>Explore concept</summary>
+                            <dl>
+                                <dt>Problem</dt>
+                                <dd>An edited heading or a moved paragraph can bury a meaningful change in a long filing.</dd>
+                                <dt>Proposed contribution</dt>
+                                <dd>Design a section matcher and a side-by-side review screen.</dd>
+                                <dt>Approach & tradeoff</dt>
+                                <dd>Align headings first, then compare paragraphs within sections. Flag uncertain matches for review so a renamed section stays visible.</dd>
+                                <dt>Takeaway</dt>
+                                <dd>A short excerpt with the original context is easier to verify than an isolated change score.</dd>
+                            </dl>
+                        </details>
+                    </article>
+                </div>
+
+                <!-- Opens the matching case study when the URL ends in an ID such as #p0. -->
+                <script>function expandProject(){const el=document.getElementById(location.hash.slice(1));if(el?.querySelector('details')) el.querySelector('details').open=true}expandProject();addEventListener('hashchange',expandProject)</script>
+            </main>
+
+            <!-- Footer. Edit contact labels and destinations here. -->
+            <footer>
+                <span>Emilie Holiday</span>
+                <div>
+                    <a href="mailto:emilieholiday@gmail.com">Email</a>
+                    <a href="https://github.com/Holidawg">GitHub</a>
+                    <span class="muted" title="Profile link pending">LeetCode</span>
+                    <a href="https://www.linkedin.com/in/emilie-holiday">LinkedIn</a>
+                </div>
+            </footer>
+        </div>
+    </body>
+</html>
