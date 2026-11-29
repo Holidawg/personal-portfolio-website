@@ -443,3 +443,14 @@ header nav .resume {
   height: 100%;
   pointer-events: none;
 }
+
+/* Koi */
+.koi-pond {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: clamp(178px, 17vw, 235px);
+  flex: 0 0 100%;
+  grid-column: 1 / -1;
+  background: linear-gradient(#fff 2%, #f1faf8 65%, #e7f3f2);
+}
