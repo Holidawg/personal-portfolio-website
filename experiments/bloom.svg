@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -200 300 400">
+  <path fill="#3b1023" d="M-150-200h300v400h-300z"/>
+  <g fill="#ff99bf">
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(0)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(12)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(24)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(36)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(48)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(60)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(72)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(84)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(96)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(108)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(120)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(132)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(144)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(156)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(168)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(180)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(192)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(204)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(216)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(228)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(240)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(252)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(264)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(276)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(288)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(300)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(312)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(324)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(336)"/>
+    <ellipse cy="-75" rx="9" ry="64" transform="rotate(348)"/>
+    <circle r="34" fill="#ffc736"/>
+  </g>
+</svg>

@@ -1,0 +1,200 @@
+#experiments {
+  margin-top: clamp(60px, 9vw, 120px);
+  scroll-margin-top: 20px;
+}
+
+#experiments .row {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.layouts:not([hidden]), .playback:not([hidden]) {
+  display: flex;
+  gap: clamp(4px, 1vw, 12px);
+}
+
+#experiments button:not(.study) {
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: white;
+  border: 1px solid #aaa;
+  border-radius: 30px;
+  min-height: 38px;
+  padding: 0 clamp(10px, 2vw, 24px);
+}
+
+#experiments button[aria-pressed="true"] {
+  background: #303030;
+  border-color: #303030;
+  color: white;
+}
+
+#experiments button:not(.study):hover,
+#experiments button:focus-visible {
+  outline: 2px solid #286448;
+  outline-offset: 2px;
+}
+
+.playback {
+  margin-top: 14px;
+}
+
+.motion {
+  min-width: 108px;
+}
+
+.studies {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(10px, 2vw, 30px);
+  padding: 4%;
+  background: #f6f7f6;
+}
+
+.studies img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.studies.moving {
+  position: relative;
+  display: block;
+  height: clamp(140px, min(108vw, 68svh, 100svh - 180px), 660px);
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.studies .study {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  will-change: transform;
+}
+
+/* The hit area stays in place while the artwork moves outward. */
+.study {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.study img {
+  transition: translate 180ms ease-out;
+}
+
+.study.active img {
+  translate: var(--dx) var(--dy);
+}
+
+.study::after {
+  content: attr(data-title);
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%) scale(var(--label-scale));
+  padding: 2px 7px;
+  background: #fff;
+  color: #303030;
+  font-size: 13px;
+  border-radius: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease-out;
+}
+
+.study.active::after {
+  opacity: 1;
+  translate: var(--dx) var(--dy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study img, .study::after {
+    transition: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .studies.moving {
+    height: clamp(140px, min(108vw, 100svh - 210px), 540px);
+  }
+
+  .studies {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+html:has(.study-viewer[open]) {
+  overflow: hidden;
+}
+
+.study-viewer {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: white;
+}
+
+.study-viewer::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the dialog in the top layer until the fade finishes. */
+  .study-viewer,
+  .study-viewer::backdrop {
+    opacity: 0;
+    transition: opacity 240ms ease-out,
+                display 240ms allow-discrete,
+                overlay 240ms allow-discrete;
+  }
+
+  .study-viewer[open],
+  .study-viewer[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .study-viewer[open],
+    .study-viewer[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+.study-viewer figure {
+  margin: 0;
+  text-align: center;
+}
+
+.study-viewer img {
+  display: block;
+  width: auto;
+  height: min(71dvh, 120vw);
+  max-width: 90vw;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.study-viewer figcaption {
+  margin-top: 10px;
+  font-size: clamp(16px, 1.4vw, 20px);
+  letter-spacing: -0.025em;
+}
+
+.study-viewer button {
+  position: fixed;
+  top: clamp(8px, 3vh, 28px);
+  right: clamp(8px, 2vw, 32px);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: white;
+  font: 300 42px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}

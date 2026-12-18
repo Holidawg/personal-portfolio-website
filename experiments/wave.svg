@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -200 300 400">
+  <path fill="#153f32" d="M-150-200h300v400h-300z"/>
+  <g fill="#ccff90">
+    <path d="M-160 -140 C-40 230 40 -230 160 140" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -135 C-40 230 40 -230 160 135" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -130 C-40 230 40 -230 160 130" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -125 C-40 230 40 -230 160 125" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -120 C-40 230 40 -230 160 120" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -115 C-40 230 40 -230 160 115" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -110 C-40 230 40 -230 160 110" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -105 C-40 230 40 -230 160 105" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -100 C-40 230 40 -230 160 100" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -95 C-40 230 40 -230 160 95" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -90 C-40 230 40 -230 160 90" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -85 C-40 230 40 -230 160 85" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -80 C-40 230 40 -230 160 80" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -75 C-40 230 40 -230 160 75" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -70 C-40 230 40 -230 160 70" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -65 C-40 230 40 -230 160 65" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -60 C-40 230 40 -230 160 60" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -55 C-40 230 40 -230 160 55" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -50 C-40 230 40 -230 160 50" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -45 C-40 230 40 -230 160 45" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -40 C-40 230 40 -230 160 40" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -35 C-40 230 40 -230 160 35" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -30 C-40 230 40 -230 160 30" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -25 C-40 230 40 -230 160 25" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -20 C-40 230 40 -230 160 20" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -15 C-40 230 40 -230 160 15" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -10 C-40 230 40 -230 160 10" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 -5 C-40 230 40 -230 160 5" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 0 C-40 230 40 -230 160 0" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 5 C-40 230 40 -230 160 -5" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 10 C-40 230 40 -230 160 -10" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 15 C-40 230 40 -230 160 -15" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 20 C-40 230 40 -230 160 -20" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 25 C-40 230 40 -230 160 -25" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 30 C-40 230 40 -230 160 -30" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 35 C-40 230 40 -230 160 -35" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 40 C-40 230 40 -230 160 -40" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 45 C-40 230 40 -230 160 -45" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 50 C-40 230 40 -230 160 -50" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 55 C-40 230 40 -230 160 -55" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 60 C-40 230 40 -230 160 -60" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 65 C-40 230 40 -230 160 -65" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 70 C-40 230 40 -230 160 -70" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 75 C-40 230 40 -230 160 -75" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 80 C-40 230 40 -230 160 -80" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 85 C-40 230 40 -230 160 -85" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 90 C-40 230 40 -230 160 -90" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 95 C-40 230 40 -230 160 -95" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 100 C-40 230 40 -230 160 -100" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 105 C-40 230 40 -230 160 -105" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 110 C-40 230 40 -230 160 -110" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 115 C-40 230 40 -230 160 -115" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 120 C-40 230 40 -230 160 -120" fill="none" stroke="#ccff90" stroke-width="2"/>
+    <path d="M-160 125 C-40 230 40 -230 160 -125" fill="none" stroke="#ccff90" stroke-width="2"/>
+  </g>
+</svg>
