@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -200 300 400">
+  <path fill="#ffc235" d="M-150-200h300v400h-300z"/>
+  <g fill="#25211e">
+    <path d="M-108 -60 l216 -75 v55 Z"/>
+    <path d="M-108 -20 l216 -75 v55 Z"/>
+    <path d="M-108 20 l216 -75 v55 Z"/>
+    <path d="M-108 60 l216 -75 v55 Z"/>
+    <path d="M-108 100 l216 -75 v55 Z"/>
+    <path d="M-108 140 l216 -75 v55 Z"/>
+  </g>
+</svg>

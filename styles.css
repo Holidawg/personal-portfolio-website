@@ -11,7 +11,7 @@
   8. Footer and About page layout
   9. Small screens up to 700px wide
   10. Reduced motion
-  11. Navigation pill
+  11. Site header
   12. Home page layout and animated background
 
   A selector above a block names what it styles. A dot marks a class from
@@ -28,15 +28,31 @@
    Edit body for the default font, text color, and background. Edit .wrap for
    the page width and side padding.
 */
+:root {
+  --ink: #171614;
+  --muted: #56534f;
+  --coral: #ff694b;
+  --mint: #55cebc;
+  --orange: #ffb345;
+  --sky: #62b5e9;
+  --yellow: #ffef00;
+  --pink: #ff98a5;
+}
+
+::selection {
+  background: var(--pink);
+  color: var(--ink);
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  color: #575c59;
+  color: var(--ink);
   background: white;
-  font: 16px/1.5 "Helvetica Neue",Arial,sans-serif;
+  font: 16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 a {
@@ -45,7 +61,7 @@ a {
 }
 
 a:focus-visible, summary:focus-visible {
-  outline: 3px solid #286448;
+  outline: 3px solid var(--ink);
   outline-offset: 4px;
 }
 
@@ -56,7 +72,7 @@ a:focus-visible, summary:focus-visible {
 }
 
 /* ===== 2. Shared layout and base navigation =====
-   For the navigation pill and its link spacing, see section 11.
+   For the site header and its link spacing, see section 11.
 */
 header, footer, .row, nav, .actions {
   display: flex;
@@ -65,25 +81,11 @@ header, footer, .row, nav, .actions {
   gap: 22px;
 }
 
-header {
-  height: 88px;
-  border-bottom: 1px solid #ddd;
-}
-
 header a, footer a, .row a {
   text-decoration: none;
 }
-
-nav {
-  gap: clamp(12px,2.5vw,40px);
-}
-
-nav [aria-current] {
-  border-bottom: 2px solid #286448;
-}
-
 a:hover, summary:hover {
-  color: #286448;
+  text-decoration-color: var(--coral);
 }
 
 .mark {
@@ -91,39 +93,21 @@ a:hover, summary:hover {
   letter-spacing: -2px;
 }
 
-.resume, .primary {
+.primary {
   border-radius: 30px;
   padding: 8px 19px;
   border: 1px solid #aaa;
 }
 
-/* ===== 3. Home headline (H1), intro text, and buttons =====
-   Edit font-size in .hero h1, h1 for “Emilie Holiday”. For the Projects and
-   About titles, see section 6.
-*/
-.hero {
-  display: grid;
-  grid-template-columns: 1.12fr 1fr;
-  align-items: center;
-  min-height: clamp(440px,39vw,630px);
-  position: relative;
-}
-
-.hero h1, h1 {
+/* ===== 3. Page titles and actions ===== */
+h1 {
   /* Edit this line to resize the page title. */
   font-size: clamp(40px,7.7vw,80px); /* clamp(64px,7.7vw,122px); */
   line-height: .98;
   font-weight: 350;
   letter-spacing: -.059em;
-  color: #555b57;
+  color: var(--ink);
   margin: 0;
-}
-
-.hero p {
-  font-size: clamp(19px,1.7vw,27px);
-  max-width: 490px;
-  line-height: 1.35;
-  margin: 24px 0 30px;
 }
 
 .actions {
@@ -132,16 +116,15 @@ a:hover, summary:hover {
 }
 
 .primary {
-  background: #525b55;
-  color: white;
+  background: var(--coral);
+  color: var(--ink);
   text-decoration: none;
   padding: 10px 23px;
-  border-color: #575c59;
+  border-color: transparent;
 }
 
 .primary:hover {
-  color: white;
-  background: #286448;
+  background: var(--orange);
 }
 
 /* ===== 4. Section headings (H2) and heading rows =====
@@ -163,7 +146,14 @@ a:hover, summary:hover {
 
 .row a {
   font-size: 14px;
-  border-bottom: 1px solid;
+  background: var(--orange);
+  padding: 7px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.row a:hover, main > p a, .cardlink:hover h3, footer a:hover {
+  background: var(--yellow);
 }
 
 /* ===== 5. Project grid, images, and card titles (H3) =====
@@ -179,21 +169,54 @@ a:hover, summary:hover {
 .cover {
   display: block;
   width: 100%;
-  aspect-ratio: 1.79;
+  height: auto;
+  border-radius: 16px;
+}
+
+/* Show the chart at a readable scale when the dashboard is narrow. */
+.grid:not(.featured) .card:first-child .cover {
+  aspect-ratio: 500 / 430;
   object-fit: cover;
+  object-position: left;
+}
+
+.featured {
+  margin-top: 12px;
+}
+
+@media (width > 700px) {
+  .featured {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 0;
+    row-gap: 36px;
+  }
+
+  .featured .card:first-child { grid-column: 1 / 8; }
+  .featured .card:nth-child(2) {
+    grid-column: 9 / 13;
+    margin-top: clamp(70px, 9vw, 115px);
+  }
+  .featured .card:nth-child(3) { grid-column: 3 / 8; }
 }
 
 .cardlink {
   display: block;
-  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
 }
 
-.cardlink img {
-  transition: transform .35s;
+.featured h3 {
+  margin: 15px 0 5px;
+  font-size: clamp(21px, 2.1vw, 27px);
+  font-weight: 600;
+  line-height: 1.13;
 }
 
-.cardlink:hover img {
-  transform: scale(1.035);
+.featured .meta {
+  margin: 0;
+  font: italic clamp(16px, 1.5vw, 19px)/1.35 Georgia, serif;
+  color: var(--muted);
 }
 
 h3 {
@@ -208,8 +231,8 @@ h3 a {
 }
 
 .meta {
-  font: 12px/1.5 monospace;
-  color: #365a40;
+  font-size: 12px;
+  color: var(--muted);
   margin-top: 15px;
 }
 
@@ -245,9 +268,18 @@ details {
   margin-top: 20px;
 }
 
+.card:first-child { --accent: var(--sky); }
+.card:nth-child(2) { --accent: var(--mint); }
+.card:nth-child(3) { --accent: var(--pink); }
+
 summary {
-  cursor: pointer;
+  background: var(--accent, var(--orange));
+  padding: 8px 12px;
   font-weight: 450;
+}
+
+summary:hover, details[open] summary {
+  background: var(--yellow);
 }
 
 dt {
@@ -271,6 +303,23 @@ footer {
   flex-wrap: wrap;
 }
 
+.northwestern {
+  color: #4e2a84;
+}
+
+.fish-hint {
+  color: #757575;
+  font-size: 12px;
+}
+
+footer small {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  text-wrap: balance;
+}
+
 footer div {
   display: flex;
   gap: 18px;
@@ -285,7 +334,9 @@ footer div {
 }
 
 .knit {
-  font: clamp(14px,1.5vw,25px)/1 monospace;
+  font-family: inherit;
+  font-size: clamp(14px, 1.5vw, 25px);
+  line-height: 1;
   letter-spacing: 3px;
   color: #346549;
   text-align: center;
@@ -307,7 +358,7 @@ footer div {
 }
 
 .muted {
-  color: #777;
+  color: var(--muted);
 }
 
 /* ===== 9. Small screens up to 700px wide =====
@@ -315,23 +366,10 @@ footer div {
    11 and 12 for navigation and Home spacing.
 */
 @media (max-width: 700px) {
-  header {
-    height: 70px;
-    gap: 8px;
-  }
-
-  nav {
-    gap: 12px;
-    font-size: 14px;
-  }
-
-  .resume {
-    padding: 5px 9px;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 48px 0 12px;
+  .featured .card:first-child .cover {
+    aspect-ratio: 500 / 430;
+    object-fit: cover;
+    object-position: left;
   }
 
   .grid, .bioarea, .experience {
@@ -368,35 +406,73 @@ footer div {
    motion.
 */
 @media (prefers-reduced-motion: reduce) {
-  *, *:hover {
+  *:not(.study), *:not(.study):hover {
     transition: none!important;
     transform: none!important;
   }
 }
 
-/* ===== 11. Navigation pill =====
-   Edit header nav for the pill border and spacing between links. Edit header
-   nav a for padding inside each link.
-*/
+/* ===== 11. Site header ===== */
 header {
-  justify-content: center;
-  border: 0;
+  min-height: 86px;
+  gap: 12px;
+  color: var(--ink);
+}
+
+header img {
+  display: block;
+  margin-left: 5px;
 }
 
 header nav {
-  justify-content: center;
-  gap: clamp(8px, 2.8vw, 38px);
-  padding: 4px clamp(10px, 2vw, 25px);
-  border: 1px solid #d9dedb;
-  border-radius: 2rem;
+  gap: clamp(14px, 3.2vw, 48px);
+  letter-spacing: -0.03em;
 }
+
+header a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Keep the link hit areas and spacing unchanged. */
+header nav a:nth-child(1) { --accent: var(--coral); }
+header nav a:nth-child(2) { --accent: var(--mint); }
+header nav a:nth-child(3) { --accent: var(--sky); }
+header nav a:nth-child(4) { --accent: var(--pink); }
 
 header nav a {
-  padding: 6px 3px;
+  background: linear-gradient(var(--accent), var(--accent)) center 75% / 100% 3px no-repeat;
 }
 
-header nav .resume {
-  border: 0;
+header nav a:is(:hover, :focus-visible, [aria-current]) {
+  background-position: center;
+  background-size: 100% 60%;
+}
+
+@media (max-width: 540px) {
+  header {
+    min-height: 70px;
+  }
+
+  header img {
+    width: 30px;
+    height: auto;
+    margin-left: 0;
+  }
+
+  header nav {
+    font-size: 14px;
+    gap: 3vw;
+  }
+}
+
+@media (max-width: 359px) {
+  header {
+    flex-direction: column;
+    gap: 0;
+    padding-top: 8px;
+  }
 }
 
 /* ===== 12. Home page layout and animated background =====
@@ -409,26 +485,89 @@ header nav .resume {
 }
 
 .home .hero {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-  gap: 18px;
-  padding: clamp(24px, 3vw, 48px) 0 42px;
-}
-
-.home .hero p {
-  margin: 16px auto 22px;
-  text-wrap: balance;
-}
-
-.home .actions {
-  justify-content: center;
-}
-
-.home .hero {
+  align-items: center;
+  min-height: clamp(440px, 39vw, 630px);
+  padding-block: clamp(48px, 6vw, 88px);
+  margin-bottom: clamp(24px, 3vw, 44px);
   isolation: isolate;
   overflow: hidden;
+}
+
+.hero h1 {
+  font-size: min(6.1vw, 52px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.06em;
+  color: var(--ink);
+}
+
+/* Keep the rest of the headline still as the role changes. */
+.role-line {
+  display: block;
+  padding-top: 0.25em;
+}
+
+.role-line mark {
+  --highlight: var(--yellow);
+  --marker: var(--coral);
+  --handle: max(5px, 0.22em);
+  position: relative;
+  padding-inline: 0.07em;
+  color: var(--ink);
+  background: linear-gradient(var(--highlight), var(--highlight)) left center / 100% 100% no-repeat;
+}
+
+/* Each handle combines a circular grip and a vertical selection edge. */
+.role-line mark:not(.typing)::before,
+.role-line mark:not(.typing)::after {
+  content: "";
+  position: absolute;
+  width: var(--handle);
+  height: calc(100% + var(--handle) - 0.1em);
+  left: 0;
+  bottom: 0.1em;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background:
+    radial-gradient(circle closest-side, var(--marker) 95%, transparent)
+      top center / 100% var(--handle) no-repeat,
+    linear-gradient(var(--marker), var(--marker))
+      bottom center / max(2px, 0.05em) calc(100% - var(--handle) / 2) no-repeat;
+}
+
+.role-line mark:not(.typing)::after {
+  top: 0;
+  bottom: auto;
+  left: 100%;
+  transform: translateX(-50%) rotate(180deg);
+}
+
+.role-line mark.selected::after {
+  animation: extend-selection 350ms ease-out;
+}
+
+@keyframes extend-selection {
+  from { left: 0; }
+}
+
+.role-line mark.typing {
+  background-size: 0% 100%;
+  border-right: 0.045em solid currentColor;
+}
+
+.role-line mark.selected {
+  transition: background-size 350ms ease-out;
+}
+
+.hero p {
+  max-width: 33em;
+  margin: clamp(26px, 4vw, 50px) 0 24px;
+  font-size: clamp(16px, 1.6vw, 20px);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: pretty;
 }
 
 .home .hero > div {
@@ -437,6 +576,13 @@ header nav .resume {
 }
 
 .ascii-field {
+  /* Fade to the page on both axes, including the corners. */
+  --fade-x: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  --fade-y: linear-gradient(to bottom, transparent, black 16%, black 84%, transparent);
+  -webkit-mask-image: var(--fade-x), var(--fade-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade-x), var(--fade-y);
+  mask-composite: intersect;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -453,4 +599,9 @@ header nav .resume {
   flex: 0 0 100%;
   grid-column: 1 / -1;
   background: linear-gradient(#fff 2%, #f1faf8 65%, #e7f3f2);
+}
+
+/* Match the hotspot to the arrow tip, including over native controls. */
+*, *::before, *::after, dialog::backdrop {
+  cursor: url("./cursor.svg") 4 3, auto;
 }

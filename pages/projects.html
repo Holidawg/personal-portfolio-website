@@ -8,11 +8,14 @@
         <div class="wrap">
             <!-- Main navigation. Edit link labels and destinations here. -->
             <header>
+                <a href="index.html" aria-label="Emilie Holiday home">
+                    <img src="../monogram.svg" width="36" height="36" alt="">
+                </a>
                 <nav aria-label="Main navigation">
-                    <a href="index.html">Home</a>
-                    <a aria-current="page" href="projects.html">Projects</a>
-                    <a href="about.html">About</a>
-                    <a class="resume" href="resume.pdf">Résumé</a>
+                    <a aria-current="page" href="projects.html">work</a>
+                    <a href="about.html">about</a>
+                    <a href="index.html#experiments">experiments</a>
+                    <a href="mailto:emilieholiday@gmail.com">contact</a>
                 </nav>
             </header>
             <main>
@@ -29,7 +32,7 @@
                 <div class="grid">
                     <!-- Each card ID matches the part after # in its Home page link. -->
                     <article class="card" id="p0">
-                        <img class="cover" alt="" src="0.webp">
+                        <img class="cover" alt="Trade replay chart with bid and ask volumes at each price" src="../mockups/order-book.svg">
                         <div class="meta">Concept / Quant · Data structures</div>
                         <h3><a href="projects.html#p0">Order Book Replay</a></h3>
                         <p>Replay a stream of trades to see how liquidity changes at each price.</p>
@@ -53,7 +56,7 @@
                     </article>
 
                     <article class="card" id="p1">
-                        <img class="cover" alt="" src="1.webp">
+                        <img class="cover" alt="Student and teaching assistant views of an office hours queue" src="../mockups/queue.svg">
                         <div class="meta">Concept / Product · Backend</div>
                         <h3><a href="projects.html#p1">Office Hours Queue</a></h3>
                         <p>Help students find their place in a busy office-hours queue.</p>
@@ -73,7 +76,7 @@
                     </article>
 
                     <article class="card" id="p2">
-                        <img class="cover" alt="" src="2.webp">
+                        <img class="cover" alt="Side-by-side comparison of changes in supplier risk" src="../mockups/filing.svg">
                         <div class="meta">Concept / Finance · Text processing</div>
                         <h3><a href="projects.html#p2">Filing Diff</a></h3>
                         <p>Compare annual filings and surface changes in a company’s risk disclosures.</p>
@@ -106,6 +109,7 @@
                     <span class="muted" title="Profile link pending">LeetCode</span>
                     <a href="https://www.linkedin.com/in/emilie-holiday">LinkedIn</a>
                 </div>
+                <small>Made with HTML, CSS, JavaScript, and some love.</small>
             </footer>
         </div>
     </body>

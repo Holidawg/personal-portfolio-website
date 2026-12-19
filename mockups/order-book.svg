@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" font-family="Helvetica Neue, Arial, sans-serif" fill="#172039">
+  <path fill="#92b4f7" d="M0 0h960v456H0z"/>
+  <rect x="78" y="44" width="804" height="460" rx="19" fill="white" stroke="#222c42" stroke-width="7"/>
+  <g transform="translate(112 94)">
+    <path d="M0 0v-12m8 12v-22m8 22v-16" stroke="#295ae4" stroke-width="5"/>
+    <text x="32" font-size="23" font-weight="bold">Order Book Replay</text>
+    <text x="736" text-anchor="end" font-size="17">09:42:18 ET　 ·　 1×</text>
+    <path d="M-30 22H766M444 22V362" stroke="#e1e5ef"/>
+    <text y="62" font-size="17" fill="#526079">AAPL　 /　 Last trade</text>
+    <text y="111" font-size="42" font-weight="bold">$189.42</text>
+    <text x="170" y="108" fill="#007959" font-size="20">+1.24%</text>
+    <path d="M0 146H407M0 196H407M0 246H407" stroke="#e0e6f2" stroke-dasharray="5 4"/>
+    <defs>
+      <linearGradient id="area" x2="0" y2="1">
+        <stop stop-color="#3877ff" stop-opacity=".32"/>
+        <stop offset="1" stop-color="#3877ff" stop-opacity="0"/>
+      </linearGradient>
+      <path id="line" d="M0 240l20 -10 13 6 23 -25 14 8 20 -36 12 12 14 -6 18 20 19 -5 10 8 21 -31 11 7 17 -30 20 21 16 -6 12 15 17 -5 12 14 25 -36 13 8 17 -30 16 17 19 -12 10 6 18 -25"/>
+    </defs>
+    <use href="#line" fill="url(#area)" stroke="none"/>
+    <use href="#line" fill="none" stroke="#295ae4" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="407" cy="125" r="6" fill="#295ae4"/>
+    <g font-size="15" fill="#53617b"><text y="272">09:30</text><text x="180" y="272">09:36</text><text x="368" y="272">09:42</text></g>
+    <circle cy="321" cx="18" r="19" fill="#295ae4"/>
+    <path fill="white" d="M14 312v18l14 -9z"/>
+    <path stroke="#dae0eb" stroke-width="5" d="M58 321H407"/>
+    <path stroke="#295ae4" stroke-width="5" d="M58 321H268"/>
+    <circle cx="268" cy="321" r="8" fill="#295ae4"/>
+    <g transform="translate(476 62)" font-size="18">
+      <text font-weight="bold" font-size="21">Market depth</text>
+      <text y="36" fill="#53617b">Price</text><text x="260" y="36" text-anchor="end" fill="#53617b">Shares</text>
+      <path fill="#ffdfdf" d="M65 48h195v26H65zM135 80h125v26H135zM176 112h84v26h-84z"/>
+      <path fill="#d2f5e9" d="M110 174h150v26H110zM43 206h217v26H43zM158 238h102v26H158z"/>
+      <text fill="#b63542"><tspan y="68">189.45</tspan><tspan x="0" y="100">189.44</tspan><tspan x="0" y="132">189.43</tspan></text>
+      <text y="162" font-size="16" fill="#53617b">Spread　 $0.01</text>
+      <text fill="#007959"><tspan y="194">189.42</tspan><tspan x="0" y="226">189.41</tspan><tspan x="0" y="258">189.40</tspan></text>
+      <text text-anchor="end"><tspan x="254" y="68">920</tspan><tspan x="254" y="100">590</tspan><tspan x="254" y="132">400</tspan><tspan x="254" y="194">710</tspan><tspan x="254" y="226">1,020</tspan><tspan x="254" y="258">480</tspan></text>
+    </g>
+  </g>
+</svg>

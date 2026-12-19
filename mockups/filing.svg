@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 430" font-family="Helvetica Neue, Arial, sans-serif" fill="#302b25">
+  <path fill="#f8d877" d="M0 0h500v430H0z"/>
+  <rect x="32" y="53" width="436" height="324" rx="15" fill="#fff" stroke="#37332e" stroke-width="5"/>
+  <path d="M35 103h430M250 158v166M35 324h430" stroke="#e4e0da"/>
+  <g transform="translate(54 86)">
+    <path d="M0 -18h13l5 5V2H0zM4 -9h10M4 -4h7" stroke="#453d30" stroke-width="2" fill="none"/>
+    <text x="29" font-size="21" font-weight="bold">Filing Diff</text>
+    <text x="390" text-anchor="end" font-size="15">10-K　 /　 Item 1A</text>
+    <text y="53" font-size="23" font-weight="bold">Risk factors</text>
+    <g font-size="16" font-weight="bold" fill="#736854">
+      <text y="91">FY 2023</text><text x="214" y="91">FY 2024</text>
+    </g>
+    <path fill="#ffd5ce" d="M-3 159h158v23H-3z"/>
+    <path fill="#b9f0d7" d="M211 159h162v23H211zM211 185h127v23H211z"/>
+    <g font-size="18" font-family="Georgia, serif">
+      <text y="124">Our operations</text><text y="150">depend on</text>
+      <text y="176" text-decoration="line-through">a single supplier.</text>
+      <text x="214" y="124">Our operations</text><text x="214" y="150">depend on</text>
+      <text x="214" y="176">three suppliers</text><text x="214" y="202">in two regions.</text>
+    </g>
+    <text y="270" font-size="15">Change 1 of 8</text>
+    <rect x="260" y="247" width="132" height="34" rx="17" fill="#37332e"/>
+    <text x="326" y="269" font-size="15" text-anchor="middle" fill="white">Next change →</text>
+  </g>
+</svg>

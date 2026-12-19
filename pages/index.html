@@ -5,83 +5,113 @@
     <title>Home | Emilie Holiday</title>
     <link rel="stylesheet" href="../styles.css">
     
+    <link rel="stylesheet" href="../experiments/carousel.css">
     <body>
         <div class="wrap">
             <header>
+                <a aria-current="page" href="index.html" aria-label="Emilie Holiday home">
+                    <img src="../monogram.svg" width="36" height="36" alt="">
+                </a>
                 <nav aria-label="Main navigation">
-                    <a aria-current="page" href="pages/index.html">Home</a>
-                    <a href="pages/projects.html">Projects</a>
-                    <a href="pages/about.html">About</a>
-                    <a class="resume" href="resume.pdf">Résumé</a>
+                    <a href="projects.html">work</a>
+                    <a href="about.html">about</a>
+                    <a href="index.html#experiments">experiments</a>
+                    <a href="mailto:emilieholiday@gmail.com">contact</a>
                 </nav>
             </header>
             
             <main class="home">
                 <section class="hero">
                     <div>
-                        <h1>{ Emilie Holiday }</h1>
-                        <p>I’m a Northwestern CS student who likes building things people will actually use.</p>
-                        <div class="actions">
-                            <a class="primary" href="projects.html">View Projects</a>
-                            <a href="about.html">About me!</a>
-                        </div>
+                        <h3>Hey there! I’m Emilie.</h3>
+                        <h1>
+                            <span class="role-line">I’m a <mark>software engineer</mark></span>
+                            who's passionate about building products that make people's lives easier.
+                        </h1>
+                        <p>Born and raised in Singapore, currently studying computer science at <span class="northwestern">Northwestern</span> (go 'cats!)
+                            and knitting/dancing/building along the way.</p>
+
                     </div>
                     <canvas class="ascii-field" aria-hidden="true"></canvas>
                 </section>
                 
                 <section>
                     <div class="row">
-                        <h2>Selected projects</h2>
-                        <a href="projects.html">All projects</a></div>
-                        <div class="grid">
-
-                            <article class="card" id="p0">
-                                <a class="cardlink" href="projects.html#p0" aria-label="Explore Order Book Replay">
-                                    <img class="cover" alt="" src="../images/0.webp">
-                                </a>
-                                <div class="meta">Concept / Quant · Data structures</div>
-                                <h3>
-                                    <a href="projects.html#p0">Order Book Replay</a>
-                                </h3>
-                                <p>Replay a stream of trades to see how liquidity changes at each price.</p>
-                            </article>
-                            
-                            <article class="card" id="p1">
-                                <a class="cardlink" href="projects.html#p1" aria-label="Explore Office Hours Queue">
-                                <img class="cover" alt="" src="../images/1.webp">
+                        <h2>Featured projects</h2>
+                        <a href="projects.html">All projects</a>
+                    </div>
+                    <div class="grid featured">
+                        <article class="card" id="p0">
+                            <a class="cardlink" href="projects.html#p0">
+                                <img class="cover" alt="Trade replay chart with bid and ask volumes at each price" src="../mockups/order-book.svg">
+                                <h3>Replaying trades to track market liquidity</h3>
                             </a>
-                                <div class="meta">Concept / Product · Backend</div>
-                                <h3>
-                                    <a href="projects.html#p1">Office Hours Queue</a>
-                                </h3>
-                                <p>Help students find their place in a busy office-hours queue.</p>
-                            </article>
-                            <article class="card" id="p2">
-                                <a class="cardlink" href="projects.html#p2" aria-label="Explore Filing Diff">
-                                    <img class="cover" alt="" src="../images/2.webp"></a>
-                                    <div class="meta">Concept / Finance · Text processing</div>
-                                    <h3>
-                                        <a href="projects.html#p2">Filing Diff</a>
-                                    </h3>
-                                    <p>Compare annual filings and surface changes in a company’s risk disclosures.</p>
-                                </article>
-                            </div>
-                        </section>
-                    </main>
+                            <div class="meta">Concept · Quantitative finance · Data structures</div>
+                        </article>
+                        <article class="card" id="p1">
+                            <a class="cardlink" href="projects.html#p1">
+                                <img class="cover" alt="Student and teaching assistant views of an office hours queue" src="../mockups/queue.svg">
+                                <h3>Showing students their place in line</h3>
+                            </a>
+                            <div class="meta">Concept · Product · Backend</div>
+                        </article>
+                        <article class="card" id="p2">
+                            <a class="cardlink" href="projects.html#p2">
+                                <img class="cover" alt="Side-by-side comparison of changes in supplier risk" src="../mockups/filing.svg">
+                                <h3>Spotting changes in annual filings</h3>
+                            </a>
+                            <div class="meta">Concept · Finance · Text processing</div>
+                        </article>
+                    </div>
+                </section>
+
+                <section id="experiments" aria-labelledby="experiments-title" aria-roledescription="carousel">
+                    <div class="row">
+                        <h2 id="experiments-title">Experiments</h2>
+                        <div class="layouts" role="group" aria-label="Carousel style" hidden>
+                            <button data-layout="flat" aria-pressed="true">Flat</button>
+                            <button data-layout="zoom" aria-pressed="false">Zoom</button>
+                            <button data-layout="ring" aria-pressed="false">Ring</button>
+                        </div>
+                    </div>
+                    <div class="studies">
+                        <img src="../experiments/orbit.svg" data-title="Orbit" alt="Ivory orbital lines on cobalt">
+                        <img src="../experiments/eclipse.svg" data-title="Eclipse" alt="Vermilion eclipse over a striped horizon">
+                        <img src="../experiments/wave.svg" data-title="Wave" alt="Green wave interference">
+                        <img src="../experiments/steps.svg" data-title="Steps" alt="Lilac spiral staircase">
+                        <img src="../experiments/grid.svg" data-title="Grid" alt="Blue halftone sphere">
+                        <img src="../experiments/bloom.svg" data-title="Bloom" alt="Pink radial bloom">
+                        <img src="../experiments/fold.svg" data-title="Fold" alt="Golden folded planes">
+                        <img src="../experiments/echo.svg" data-title="Echo" alt="Teal concentric echoes">
+                    </div>
+                    <p class="experiments-caption">Experiments, explorations, tinkerings, etc. Basically, projects that didn't make it to shipping that I still love.</p>
+                </section>
+            </main>
+
+            <dialog class="study-viewer" aria-labelledby="study-caption">
+                <button type="button" aria-label="Close experiment" autofocus>×</button>
+                <figure>
+                    <img alt="">
+                    <figcaption id="study-caption"></figcaption>
+                </figure>
+            </dialog>
                     
                     <footer>
-                        <canvas class="koi-pond" aria-hidden="true"></canvas>
-                        <span>Emilie Holiday</span>
+                        <canvas class="koi-pond" role="button" tabindex="0" aria-label="Feed the fish"></canvas>
+                        <span>Emilie Holiday <i class="fish-hint">(psst, the fish look hungry!)</i></span>
                         <div>
                             <a href="mailto:emilieholiday@gmail.com">Email</a>
                             <a href="https://github.com/Holidawg">GitHub</a>
                             <span class="muted" title="Profile link pending">LeetCode</span>
                             <a href="https://www.linkedin.com/in/emilie-holiday">LinkedIn</a>
                         </div>
+                        <small>Made with HTML, CSS, JavaScript, and some love.</small>
                     </footer>
 
                 </div>
 
+                <script src="../experiments/carousel.js" defer></script>
+                <script src="../scripts/roles.js" defer></script>
                 <script src="../scripts/ascii-field.js" defer></script>
                 <script src="../scripts/koipond.js" defer></script>
 

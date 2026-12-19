@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -200 300 400">
+  <path fill="#cfc5ff" d="M-150-200h300v400h-300z"/>
+  <g fill="#31215f">
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 120) rotate(0)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 115) rotate(9)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 110) rotate(18)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 105) rotate(27)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 100) rotate(36)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 95) rotate(45)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 90) rotate(54)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 85) rotate(63)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 80) rotate(72)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 75) rotate(81)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 70) rotate(90)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 65) rotate(99)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 60) rotate(108)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 55) rotate(117)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 50) rotate(126)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 45) rotate(135)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 40) rotate(144)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 35) rotate(153)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 30) rotate(162)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 25) rotate(171)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 20) rotate(180)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 15) rotate(189)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 10) rotate(198)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 5) rotate(207)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 0) rotate(216)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -5) rotate(225)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -10) rotate(234)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -15) rotate(243)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -20) rotate(252)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -25) rotate(261)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -30) rotate(270)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -35) rotate(279)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -40) rotate(288)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -45) rotate(297)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -50) rotate(306)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -55) rotate(315)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -60) rotate(324)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -65) rotate(333)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -70) rotate(342)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -75) rotate(351)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -80) rotate(360)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -85) rotate(369)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -90) rotate(378)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -95) rotate(387)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -100) rotate(396)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -105) rotate(405)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -110) rotate(414)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -115) rotate(423)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -120) rotate(432)" stroke="#cfc5ff"/>
+    <rect x="-8" y="-9" width="117" height="18" transform="translate(0 -125) rotate(441)" stroke="#cfc5ff"/>
+  </g>
+</svg>
