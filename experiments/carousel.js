@@ -2,8 +2,6 @@
   const section = document.querySelector('#experiments');
   const stage = section.querySelector('.studies');
   const layouts = section.querySelector('.layouts');
-  const playback = section.querySelector('.playback');
-  const motion = playback.querySelector('.motion');
   const viewer = document.querySelector('.study-viewer');
   const artwork = viewer.querySelector('img');
   const caption = viewer.querySelector('figcaption');
@@ -23,7 +21,7 @@
   let active = null;
 
   let layout = 'flat';
-  let paused = reduced.matches;
+  let transitions = [];
   let visible = false;
   let position = 0;
   let width, height, size, frame, lastTime;
@@ -39,9 +37,11 @@
       let y = depth * radius;
       let scale = 1;
 
-      if (layout === 'tilt') {
-        x = offset * size * 1.2;
-        y = height * (0.65 * (x / width) ** 2 - 0.12);
+      if (layout === 'zoom') {
+        // Flat starts at six o’clock. Keep its top arc in left-to-right order.
+        const topOffset = (position - index + count) % count - count / 2;
+        x = topOffset * width / 3;
+        y = height * (0.12 * topOffset ** 2 - 0.06);
       } else if (layout === 'ring') {
         x = Math.sin(angle) * width * 0.355;
         y = depth * height * 0.21 - x / width * height * 0.48;
@@ -64,7 +64,7 @@
     width = stage.clientWidth;
     height = stage.clientHeight;
     size = Math.min(width, height) * 0.19;
-    if (layout === 'tilt') size = Math.min(width * 0.32, height * 0.48);
+    if (layout === 'zoom') size = Math.min(width * 0.29, height * 0.5);
     if (layout === 'ring') size = Math.min(width * 0.19, height * 0.21);
     stage.style.setProperty('--size', size + 'px');
     draw();
@@ -79,19 +79,43 @@
 
   function syncPlayback() {
     cancelAnimationFrame(frame);
-    motion.textContent = paused ? 'Play' : 'Pause';
-    if (visible && !paused && !active && !viewer.open) {
+    if (visible && !transitions.length && !reduced.matches && !active && !viewer.open) {
       lastTime = performance.now();
       frame = requestAnimationFrame(animate);
     }
   }
 
   function selectLayout(value) {
+    // Capture the visible positions, even halfway through another switch.
+    const animateSwitch = value !== layout && !reduced.matches && visible;
+    const before = animateSwitch ? cards.map(card => card.getBoundingClientRect()) : null;
+    transitions.forEach(animation => animation.cancel());
+    transitions = [];
     layout = value;
     for (const button of layouts.children) {
       button.setAttribute('aria-pressed', button.dataset.layout === value);
     }
     resize();
+    if (before) {
+      const after = cards.map(card => card.getBoundingClientRect());
+      transitions = cards.map((card, index) => {
+        const from = before[index];
+        const to = after[index];
+        const dx = from.left - to.left + (from.width - to.width) / 2;
+        const dy = from.top - to.top + (from.height - to.height) / 2;
+        // Translate in screen pixels before applying the destination transform.
+        const end = card.style.transform;
+        const start = `translate(${dx}px, ${dy}px) ${end} scale(${from.width / to.width})`;
+        return card.animate([{ transform: start }, { transform: end }], {
+          duration: 650,
+          easing: 'cubic-bezier(.22, .75, .25, 1)',
+        });
+      });
+      transitions[0].onfinish = () => {
+        transitions = [];
+        syncPlayback();
+      };
+    }
     syncPlayback();
   }
 
@@ -121,7 +145,7 @@
     };
     card.onfocus = () => {
       if (!card.matches(':focus-visible')) return;
-      if (layout === 'tilt') position = index;
+      if (layout === 'zoom') position = (index + cards.length / 2) % cards.length;
       preview(card);
     };
     card.onblur = () => {
@@ -138,21 +162,11 @@
   viewer.onclose = syncPlayback;
 
   stage.classList.add('moving');
-  playback.hidden = false;
   layouts.hidden = false;
   for (const button of layouts.children) {
     button.onclick = () => selectLayout(button.dataset.layout);
   }
-  motion.onclick = () => {
-    paused = !paused;
-    syncPlayback();
-  };
-  reduced.addEventListener('change', () => {
-    if (reduced.matches) {
-      paused = true;
-      syncPlayback();
-    }
-  });
+  reduced.addEventListener('change', () => selectLayout(layout));
   new ResizeObserver(resize).observe(stage);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;

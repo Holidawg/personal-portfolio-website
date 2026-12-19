@@ -22,7 +22,7 @@
       ['#bda57f', '#d89637'],
       ['#abb2ac', '#bc604d']
     ];
-    const fish = Array.from({length: 16}, (_, i) => ({ id: i, dx: 0, dy: 0 }));
+    const fish = Array.from({length: 16}, (_, i) => ({ id: i, dir: i % 2 ? -1 : 1, food: null }));
     function drawKoi(f, x, y, direction, phase) {
       const [pearl, vermilion] = palettes[f.id % palettes.length];
       ctx.save();
@@ -78,6 +78,50 @@
       ctx.restore();
     }
     function wrap(value, span) { return ((value % span) + span) % span; }
+    function school() {
+      return fish.slice(0, Math.max(6, Math.ceil(width / 84)));
+    }
+
+    function feed({ x, y }) {
+      // Give the two closest available fish one pellet each.
+      const distance = f => Math.hypot(f.x - x, f.y - y);
+      const nearby = school().filter(f => !f.food).sort((a, b) => distance(a) - distance(b));
+      nearby.slice(0, 2).forEach((f, i) => {
+        f.food = { x, y: Math.max(4, Math.min(height - 4, y + (i ? 6 : -6))) };
+        f.dir = x < 45 ? -1 : x > width - 45 || x > f.x ? 1 : -1;
+      });
+      if (!reduced.matches) ripples.push({ x, y, start: time });
+      schedule();
+    }
+
+    function swim(f, dt, phase) {
+      if (f.food) {
+        f.food.y = Math.min(height - 4, f.food.y + 10 * dt);
+        // Aim the mouth at the pellet, accounting for the size of each fish.
+        const dx = f.food.x - f.dir * 41 * (0.72 + (f.id % 3) * 0.11) - f.x;
+        const dy = f.food.y - f.y;
+        const distance = Math.hypot(dx, dy);
+        const step = reduced.matches ? 1 : Math.min(1, dt * (48 + distance * 0.28) / (distance || 1));
+        f.x += dx * step;
+        f.y += dy * step;
+        if (step === 1) f.food = null;
+        return;
+      }
+
+      const lane = height * (0.2 + 0.15 * (f.id % 5)) + 12 * Math.sin(phase);
+      f.y += (lane - f.y) * (1 - Math.exp(-dt * 0.8));
+      f.x += f.dir * dt * (10 + f.id % 4);
+      if (pointer) {
+        const dx = f.x - pointer.x;
+        const dy = f.y - pointer.y;
+        const distance = Math.hypot(dx, dy);
+        const push = Math.max(0, 85 - distance) * dt / Math.max(distance, 1);
+        f.x += dx * push;
+        f.y = Math.max(8, Math.min(height - 8, f.y + dy * push));
+      }
+      f.x = wrap(f.x + 60, width + 120) - 60;
+    }
+
     function paint(now) {
       frame = 0;
       const dt = reduced.matches ? 0 : Math.min((now - (last || now)) / 1000, 0.07);
@@ -93,20 +137,16 @@
         }
       }
       drawGarden();
-      const count = Math.min(fish.length, Math.max(6, Math.ceil(width / 84)));
-      for (const f of fish.slice(0, count)) {
-        const dir = f.id % 2 ? -1 : 1;
+      for (const f of school()) {
         const phase = time * 0.42 + f.id * 2.4;
-        const x = wrap((width + 120) * (f.id + 0.5) / count + dir * time * (10 + f.id % 4), width + 120) - 60;
-        const y = height * (0.20 + 0.15 * (f.id % 5)) + 12 * Math.sin(phase);
-        const vx = pointer ? x - pointer.x : 0;
-        const vy = pointer ? y - pointer.y : 0;
-        const distance = Math.hypot(vx, vy);
-        const push = pointer ? Math.max(0, 1 - distance / 85) * 46 / Math.max(distance, 1) : 0;
-        const ease = 1 - Math.exp(-dt * 8);
-        f.dx += (push * vx - f.dx) * ease;
-        f.dy += (push * vy - f.dy) * ease;
-        drawKoi(f, x + f.dx, y + f.dy, dir, phase);
+        swim(f, dt, phase);
+        drawKoi(f, f.x, f.y, f.dir, phase);
+        if (f.food) {
+          ctx.fillStyle = '#aa5523';
+          ctx.beginPath();
+          ctx.arc(f.food.x, f.food.y, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
       ripples = ripples.filter(r => time - r.start < 1);
       for (const r of ripples) {
@@ -124,7 +164,15 @@
       if (visible && !document.hidden && !frame) frame = requestAnimationFrame(paint);
     }
     function layout() {
-      width = sea.clientWidth; height = sea.clientHeight;
+      if (width === sea.clientWidth && height === sea.clientHeight) return;
+      width = sea.clientWidth;
+      height = sea.clientHeight;
+      const group = school();
+      for (const f of group) {
+        f.x = width * (f.id + 0.5) / group.length;
+        f.y = height * (0.2 + 0.15 * (f.id % 5));
+        f.food = null;
+      }
       const scale = Math.min(devicePixelRatio || 1, 2);
       sea.width = Math.round(width * scale); sea.height = Math.round(height * scale);
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -138,7 +186,15 @@
     sea.addEventListener('pointermove', e => { pointer = point(e); });
     sea.addEventListener('pointerleave', () => { pointer = null; });
     sea.addEventListener('pointercancel', () => { pointer = null; });
-    sea.addEventListener('click', e => { if (!reduced.matches) ripples.push({...point(e), start: time}); });
+    sea.addEventListener('click', e => {
+      pointer = null;
+      feed(e.detail ? point(e) : { x: width / 2, y: height / 2 });
+    });
+    sea.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      if (!e.repeat) feed({ x: width / 2, y: height / 2 });
+    });
     new ResizeObserver(layout).observe(sea);
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(sea);
     reduced.addEventListener('change', schedule);

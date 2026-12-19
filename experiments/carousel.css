@@ -1,6 +1,14 @@
 #experiments {
   margin-top: clamp(60px, 9vw, 120px);
   scroll-margin-top: 20px;
+  padding-bottom: clamp(24px, 5vw, 64px);
+}
+
+.experiments-caption {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
 }
 
 #experiments .row {
@@ -8,7 +16,7 @@
   gap: 16px;
 }
 
-.layouts:not([hidden]), .playback:not([hidden]) {
+.layouts:not([hidden]) {
   display: flex;
   gap: clamp(4px, 1vw, 12px);
 }
@@ -17,31 +25,26 @@
   font: inherit;
   font-size: 14px;
   color: inherit;
-  background: white;
-  border: 1px solid #aaa;
+  background: var(--accent, var(--orange));
+  border: 1px solid transparent;
   border-radius: 30px;
   min-height: 38px;
   padding: 0 clamp(10px, 2vw, 24px);
 }
 
+[data-layout="flat"] { --accent: var(--mint); }
+[data-layout="zoom"] { --accent: var(--sky); }
+[data-layout="ring"] { --accent: var(--pink); }
+
 #experiments button[aria-pressed="true"] {
-  background: #303030;
-  border-color: #303030;
-  color: white;
+  background: var(--yellow);
+  border-color: var(--ink);
 }
 
 #experiments button:not(.study):hover,
 #experiments button:focus-visible {
-  outline: 2px solid #286448;
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
-}
-
-.playback {
-  margin-top: 14px;
-}
-
-.motion {
-  min-width: 108px;
 }
 
 .studies {
@@ -99,7 +102,7 @@
   transform: translateX(-50%) scale(var(--label-scale));
   padding: 2px 7px;
   background: #fff;
-  color: #303030;
+  color: var(--ink);
   font-size: 13px;
   border-radius: 3px;
   opacity: 0;
