@@ -28,10 +28,38 @@
                             <span class="role-line">I’m a <mark>software engineer</mark></span>
                             who's passionate about building products that make people's lives easier.
                         </h1>
-                        <p>Born and raised in Singapore, currently studying computer science at <span class="northwestern">Northwestern</span> (go 'cats!)
-                            and knitting/dancing/building along the way.</p>
-
+                        <ul class="hero-bio">
+                            <li>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6m4-2v7"/>
+                                </svg>
+                                Computer Science and Human-Computer Interaction @ Northwestern (Go 'Cats!)
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                Somewhere in between Chicago and Singapore.
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M10 5q1 8 8 9-7 1-8 8-1-7-8-8 7-1 8-9ZM19 2v6m-3-3h6"/>
+                                </svg>
+                                Currently creating, knitting, or dancing.
+                            </li>
+                        </ul>
                     </div>
+                    <ul class="skill-drop" aria-label="Languages and tools">
+                        <li>Swift</li>
+                        <li>JavaScript</li>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>C++/C</li>
+                        <li>SQL</li>
+                        <li>Figma</li>
+                        <li>Python</li>
+                    </ul>
                     <canvas class="ascii-field" aria-hidden="true"></canvas>
                 </section>
                 
@@ -105,13 +133,15 @@
                             <span class="muted" title="Profile link pending">LeetCode</span>
                             <a href="https://www.linkedin.com/in/emilie-holiday">LinkedIn</a>
                         </div>
-                        <small>Made with HTML, CSS, JavaScript, and some love.</small>
+
                     </footer>
 
                 </div>
 
                 <script src="../experiments/carousel.js" defer></script>
                 <script src="../scripts/roles.js" defer></script>
+                <script src="../scripts/vendor/matter.min.js" defer></script>
+                <script src="../scripts/skill-drop.js" defer></script>
                 <script src="../scripts/ascii-field.js" defer></script>
                 <script src="../scripts/koipond.js" defer></script>
 
