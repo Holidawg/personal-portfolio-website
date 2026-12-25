@@ -5,7 +5,7 @@
     <title>Home | Emilie Holiday</title>
     <link rel="stylesheet" href="../styles.css">
     
-    <link rel="stylesheet" href="../experiments/carousel.css">
+    <script>if (location.hash === "#experiments") location.replace("experiments.html")</script>
     <body>
         <div class="wrap">
             <header>
@@ -14,8 +14,8 @@
                 </a>
                 <nav aria-label="Main navigation">
                     <a href="projects.html">work</a>
+                    <a href="experiments.html">experiments</a>
                     <a href="about.html">about</a>
-                    <a href="index.html#experiments">experiments</a>
                     <a href="mailto:emilieholiday@gmail.com">contact</a>
                 </nav>
             </header>
@@ -92,59 +92,23 @@
                         </article>
                     </div>
                 </section>
-
-                <section id="experiments" aria-labelledby="experiments-title" aria-roledescription="carousel">
-                    <div class="row">
-                        <h2 id="experiments-title">Experiments</h2>
-                        <div class="layouts" role="group" aria-label="Carousel style" hidden>
-                            <button data-layout="flat" aria-pressed="true">Flat</button>
-                            <button data-layout="zoom" aria-pressed="false">Zoom</button>
-                            <button data-layout="ring" aria-pressed="false">Ring</button>
-                        </div>
-                    </div>
-                    <div class="studies">
-                        <img src="../experiments/orbit.svg" data-title="Orbit" alt="Ivory orbital lines on cobalt">
-                        <img src="../experiments/eclipse.svg" data-title="Eclipse" alt="Vermilion eclipse over a striped horizon">
-                        <img src="../experiments/wave.svg" data-title="Wave" alt="Green wave interference">
-                        <img src="../experiments/steps.svg" data-title="Steps" alt="Lilac spiral staircase">
-                        <img src="../experiments/grid.svg" data-title="Grid" alt="Blue halftone sphere">
-                        <img src="../experiments/bloom.svg" data-title="Bloom" alt="Pink radial bloom">
-                        <img src="../experiments/fold.svg" data-title="Fold" alt="Golden folded planes">
-                        <img src="../experiments/echo.svg" data-title="Echo" alt="Teal concentric echoes">
-                    </div>
-                    <p class="experiments-caption">Experiments, explorations, tinkerings, etc. Basically, projects that didn't make it to shipping that I still love.</p>
-                </section>
             </main>
 
-            <dialog class="study-viewer" aria-labelledby="study-caption">
-                <button type="button" aria-label="Close experiment" autofocus>×</button>
-                <figure>
-                    <img alt="">
-                    <figcaption id="study-caption"></figcaption>
-                </figure>
-            </dialog>
-                    
-                    <footer>
-                        <canvas class="koi-pond" role="button" tabindex="0" aria-label="Feed the fish"></canvas>
-                        <span>Emilie Holiday <i class="fish-hint">(psst, the fish look hungry!)</i></span>
-                        <div>
-                            <a href="mailto:emilieholiday@gmail.com">Email</a>
-                            <a href="https://github.com/Holidawg">GitHub</a>
-                            <span class="muted" title="Profile link pending">LeetCode</span>
-                            <a href="https://www.linkedin.com/in/emilie-holiday">LinkedIn</a>
-                        </div>
-
-                    </footer>
-
+            <footer>
+                <canvas class="koi-pond" role="button" tabindex="0" aria-label="Feed the fish"></canvas>
+                <span>Emilie Holiday <i class="fish-hint">(psst, the fish look hungry!)</i></span>
+                <div>
+                    <a href="mailto:emilieholiday@gmail.com">Email</a>
+                    <a href="https://github.com/Holidawg">GitHub</a>
+                    <span class="muted" title="Profile link pending">LeetCode</span>
+                    <a href="https://www.linkedin.com/in/emilie-holiday">LinkedIn</a>
                 </div>
-
-                <script src="../experiments/carousel.js" defer></script>
-                <script src="../scripts/roles.js" defer></script>
-                <script src="../scripts/vendor/matter.min.js" defer></script>
-                <script src="../scripts/skill-drop.js" defer></script>
-                <script src="../scripts/ascii-field.js" defer></script>
-                <script src="../scripts/koipond.js" defer></script>
-
-
-            </body>
-            </html>
+            </footer>
+        </div>
+        <script src="../scripts/roles.js" defer></script>
+        <script src="../scripts/vendor/matter.min.js" defer></script>
+        <script src="../scripts/skill-drop.js" defer></script>
+        <script src="../scripts/ascii-field.js" defer></script>
+        <script src="../scripts/koipond.js" defer></script>
+    </body>
+</html>

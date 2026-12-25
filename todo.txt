@@ -1,14 +1,11 @@
 Highest priority:
+Update About Section
+- Chronological experience
+- Like a tree?
 
 Product Card opening.
 Going from featured projects to project website.
 
 Lower priority:
-
-Fun interactive footer
-Real images of projects
-Update resume
-Fill in real project details
-Make ASCII effect "cooler"
 Page switching effects (non-slop, take from actual design repos)
 
