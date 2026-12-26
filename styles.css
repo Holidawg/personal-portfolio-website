@@ -349,6 +349,88 @@ footer div {
   margin: 1.25em 0 0;
 }
 
+.qualifications {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 700px);
+  gap: clamp(28px, 5vh, 42px) 40px;
+  align-items: start;
+}
+
+.qualifications > h2 {
+  margin-top: 8px;
+  font-size: 40px;
+  font-weight: 500;
+}
+
+.qualifications section {
+  grid-column: 2;
+  border-bottom: 1px solid var(--line);
+}
+
+.qualifications h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--muted);
+}
+
+.qualifications p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  min-height: clamp(48px, 8vh, 56px);
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.qualifications span {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.qualifications p > :last-child {
+  margin-left: auto;
+  color: var(--muted);
+  font: 12px/1.5 ui-monospace, monospace;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+@media (max-width: 980px) {
+  .qualifications {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qualifications section {
+    grid-column: 1;
+  }
+
+  .qualifications > h2 {
+    margin: 0;
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 720px) {
+  .qualifications p {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding-block: 14px;
+  }
+
+  .qualifications p > :last-child {
+    margin-left: 0;
+  }
+}
+
 .muted {
   color: var(--muted);
 }
@@ -400,36 +482,32 @@ footer div {
 /* ===== 11. Site header ===== */
 header {
   min-height: 86px;
-  gap: 12px;
+  justify-content: flex-end;
   color: var(--ink);
 }
 
-header img {
-  display: block;
-  margin-left: 5px;
-}
-
 header nav {
-  gap: clamp(14px, 3.2vw, 48px);
-  letter-spacing: -0.03em;
+  gap: clamp(16px, 3.2vw, 48px);
 }
 
 header a {
+  letter-spacing: -0.03em;
   display: flex;
   align-items: center;
   min-height: 44px;
 }
 
-header nav a[href="projects.html"] { --accent: var(--sky-blue); }
-header nav a[href="experiments.html"] { --accent: var(--periwinkle); }
-header nav a[href="about.html"] { --accent: var(--blush); }
-header nav a[href^="mailto:"] { --accent: var(--seafoam); }
+header a[href="index.html"] { --accent: var(--butter); }
+header a[href="projects.html"] { --accent: var(--sky-blue); }
+header a[href="experiments.html"] { --accent: var(--periwinkle); }
+header a[href="about.html"] { --accent: var(--blush); }
+header a[href^="mailto:"] { --accent: var(--seafoam); }
 
-header nav a {
+header a {
   background: linear-gradient(var(--accent), var(--accent)) center 75% / 100% 3px no-repeat;
 }
 
-header nav a:is(:hover, :focus-visible, [aria-current]) {
+header a:is(:hover, :focus-visible, [aria-current]) {
   --wash: color-mix(in srgb, var(--accent) 68%, white);
   background-image: linear-gradient(var(--wash), var(--wash));
   background-position: center;
@@ -441,23 +519,20 @@ header nav a:is(:hover, :focus-visible, [aria-current]) {
     min-height: 70px;
   }
 
-  header img {
-    width: 30px;
-    height: auto;
-    margin-left: 0;
+  header a {
+    font-size: 14px;
   }
 
   header nav {
-    font-size: 14px;
     gap: 3vw;
   }
 }
 
 @media (max-width: 359px) {
-  header {
-    flex-direction: column;
-    gap: 0;
-    padding-top: 8px;
+  header nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 2vw;
   }
 }
 
@@ -660,7 +735,7 @@ header nav a:is(:hover, :focus-visible, [aria-current]) {
   height: clamp(178px, 17vw, 235px);
   flex: 0 0 100%;
   grid-column: 1 / -1;
-  background: linear-gradient(#fff 2%, #f1faf8 65%, #e7f3f2);
+  background: linear-gradient(#fff 2%, #edf8ff 65%, var(--mist, #e3f3ff));
 }
 
 /* Match the hotspot to the arrow tip, including over native controls. */

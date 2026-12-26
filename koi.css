@@ -5,5 +5,5 @@
   height: clamp(178px, 17vw, 235px);
   flex: 0 0 100%;
   grid-column: 1 / -1;
-  background: linear-gradient(#fff 2%, #f1faf8 65%, #e7f3f2);
+  background: linear-gradient(#fff 2%, #edf8ff 65%, var(--mist, #e3f3ff));
 }

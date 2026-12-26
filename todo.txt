@@ -1,7 +1,5 @@
 Highest priority:
-Update About Section
-- Chronological experience
-- Like a tree?
+expand about section
 
 Product Card opening.
 Going from featured projects to project website.
